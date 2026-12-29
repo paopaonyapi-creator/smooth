@@ -558,3 +558,5 @@ Show seconds = 顯示秒
 Where the bar goes up = 列的位置
 All screens = 所有螢幕
 Main screen = 主螢幕
+Read text = 讀取文字
+No text in the picture = 圖片中沒有文字

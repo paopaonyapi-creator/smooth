@@ -555,3 +555,5 @@ Show seconds = Показывать секунды
 Where the bar goes up = Где панель
 All screens = Все экраны
 Main screen = Главный экран
+Read text = Прочитать текст
+No text in the picture = На изображении нет текста

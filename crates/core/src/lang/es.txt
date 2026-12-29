@@ -558,3 +558,5 @@ Show seconds = Mostrar segundos
 Where the bar goes up = Dónde está la barra
 All screens = Todas las pantallas
 Main screen = Pantalla principal
+Read text = Leer texto
+No text in the picture = No hay texto en la imagen

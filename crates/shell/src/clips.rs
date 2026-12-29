@@ -253,6 +253,12 @@ impl App {
             self.say(tr("Copied"), "");
         }
     }
+    /// Read the text in a picture.
+    pub fn read_text(&mut self, id: u64) {
+        let Some(StashKind::Image(p)) = self.st.stash.get(id).map(|i| i.kind.clone()) else { return };
+        self.close(true);
+        crate::jobs::read(&self.link, p);
+    }
     /// Copy it, go back to the window the user was in, and press Ctrl+V there.
     pub fn paste(&mut self, id: u64) {
         let Some(k) = self.st.stash.get(id).map(|i| i.kind.clone()) else { return };

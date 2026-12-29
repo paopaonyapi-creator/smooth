@@ -559,3 +559,5 @@ Show seconds = Hiển thị giây
 Where the bar goes up = Thanh hiển thị ở đâu
 All screens = Tất cả màn hình
 Main screen = Màn hình chính
+Read text = Đọc văn bản
+No text in the picture = Không có chữ trong ảnh

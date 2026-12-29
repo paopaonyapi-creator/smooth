@@ -558,3 +558,5 @@ Show seconds = 显示秒
 Where the bar goes up = 栏的位置
 All screens = 所有屏幕
 Main screen = 主屏幕
+Read text = 读取文字
+No text in the picture = 图片中没有文字

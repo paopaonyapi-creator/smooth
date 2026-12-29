@@ -1052,6 +1052,13 @@ impl App {
                 self.dirty |= topic::STATS;
             }
             Msg::Copied(c) => self.copied(c),
+            Msg::Read(text) => match text {
+                Some(t) => {
+                    os::clipboard::write(self.link_host(), &os::clipboard::Clip::Text(t));
+                    self.say(tr("Copied"), "");
+                }
+                None => self.say(tr("No text in the picture"), ""),
+            },
             Msg::Dragged => self.drag_on(),
             Msg::Taken(yes) => self.taken(yes),
             Msg::Icon(k, p) => {

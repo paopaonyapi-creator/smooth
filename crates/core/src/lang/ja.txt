@@ -558,3 +558,5 @@ Show seconds = 秒を表示
 Where the bar goes up = バーの位置
 All screens = すべての画面
 Main screen = メイン画面
+Read text = テキストを読み取る
+No text in the picture = 画像にテキストはありません

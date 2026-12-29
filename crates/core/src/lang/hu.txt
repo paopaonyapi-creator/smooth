@@ -556,3 +556,5 @@ Show seconds = Másodpercek megjelenítése
 Where the bar goes up = Hol van a sáv
 All screens = Minden képernyő
 Main screen = Fő képernyő
+Read text = Szöveg beolvasása
+No text in the picture = Nincs szöveg a képen

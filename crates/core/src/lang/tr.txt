@@ -558,3 +558,5 @@ Show seconds = Saniyeleri göster
 Where the bar goes up = Çubuk nerede
 All screens = Tüm ekranlar
 Main screen = Ana ekran
+Read text = Metni oku
+No text in the picture = Görselde metin yok

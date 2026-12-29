@@ -556,3 +556,5 @@ Show seconds = Zobrazit sekundy
 Where the bar goes up = Kde je lišta
 All screens = Všechny obrazovky
 Main screen = Hlavní obrazovka
+Read text = Přečíst text
+No text in the picture = V obrázku není žádný text

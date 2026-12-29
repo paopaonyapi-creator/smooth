@@ -182,6 +182,8 @@ pub enum Act {
     /// Copy it and put it where the user was writing.
     Paste(u64),
     StashCopy(u64),
+    /// Read the text in a picture and put it on the clipboard.
+    StashRead(u64),
     StashPin(u64),
     StashDelete(u64),
     StashClear,

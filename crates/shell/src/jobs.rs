@@ -36,6 +36,8 @@ pub enum Msg {
     Windows(os::wins::Change),
     Stats(os::stats::Stats, Option<Vec<os::stats::Process>>),
     Copied(Copied),
+    /// The text read out of a picture, or nothing when there was none.
+    Read(Option<String>),
     /// The pointer moves with something dragged out of the stash.
     Dragged,
     /// It has been let go; `true` when somebody took it.
@@ -192,6 +194,15 @@ fn keep_picture(p: &Pixels, png: Option<&[u8]>, from: &str) -> Option<Copied> {
         small: shot.then(|| p.shrink((p.w as f32 * k) as u32, (p.h as f32 * k) as u32)),
         kind: StashKind::Image(path.to_string_lossy().into_owned()),
     })
+}
+
+/// Read the text in a picture, away from the interface.
+pub fn read(link: &Link, path: String) {
+    let link = link.clone();
+    thread("read", move || {
+        let text = os::image::load(&path, 0).ok().and_then(|p| os::ocr::read(&p));
+        link.send(Msg::Read(text));
+    });
 }
 
 #[derive(Clone, Copy)]
