@@ -581,7 +581,7 @@ impl State {
     /// Whether the bar of a screen leaves out what is on the others.
     fn own_only(&self, monitor: isize) -> bool {
         let b = &self.cfg.bar;
-        b.all_screens && (b.apps_on == AppsOn::Own || b.apps_on == AppsOn::MainAndOwn && monitor != self.main)
+        b.screens == smooth_core::config::Screens::All && (b.apps_on == AppsOn::Own || b.apps_on == AppsOn::MainAndOwn && monitor != self.main)
     }
     /// The app buttons of one screen.
     pub fn tasks_on(&self, monitor: isize) -> Vec<Task> {
@@ -692,8 +692,8 @@ mod tests {
         assert_eq!(windows(&st, "b", 2), [12], "better the one elsewhere than a second one");
         st.cfg.bar.apps_on = AppsOn::Own;
         assert_eq!((shown(&st, 1), shown(&st, 2)), ("pin0 a1 b1".into(), "a1".into()));
-        // With a single bar nothing may go missing.
-        st.cfg.bar.all_screens = false;
+        // On the main screen only, nothing may go missing there.
+        st.cfg.bar.screens = smooth_core::config::Screens::Main;
         assert_eq!(shown(&st, 1), "pin0 a2 b1");
     }
     #[test]

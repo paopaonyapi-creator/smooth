@@ -9,6 +9,8 @@ those who use Smooth: what they will notice, in plain words.
 
 - The clock in the bar can show seconds: *Settings → General → Show seconds*. It asks every second only while it can be seen, so
   the processor still sleeps the rest of the time.
+- *Settings → Bar → On every screen* is now *Where the bar goes up*: all screens or the main one. *Open apps* can be chosen
+  whatever the bar is on, so a bar on the main screen still leaves out the apps you have only elsewhere.
 
 ## 0.6.1
 

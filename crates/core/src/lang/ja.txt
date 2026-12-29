@@ -555,3 +555,6 @@ km/h = km/h
 20 s = 20 秒
 Auto = 自動
 Show seconds = 秒を表示
+Where the bar goes up = バーの位置
+All screens = すべての画面
+Main screen = メイン画面

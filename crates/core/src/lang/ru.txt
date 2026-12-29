@@ -552,3 +552,6 @@ km/h = км/ч
 20 s = 20 с
 Auto = Авто
 Show seconds = Показывать секунды
+Where the bar goes up = Где панель
+All screens = Все экраны
+Main screen = Главный экран

@@ -554,3 +554,6 @@ km/h = km/h
 20 s = 20초
 Auto = 자동
 Show seconds = 초 표시
+Where the bar goes up = 바 위치
+All screens = 모든 화면
+Main screen = 주 화면

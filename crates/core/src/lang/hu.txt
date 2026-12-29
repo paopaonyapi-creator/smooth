@@ -553,3 +553,6 @@ km/h = km/h
 20 s = 20 mp
 Auto = Auto
 Show seconds = Másodpercek megjelenítése
+Where the bar goes up = Hol van a sáv
+All screens = Minden képernyő
+Main screen = Fő képernyő

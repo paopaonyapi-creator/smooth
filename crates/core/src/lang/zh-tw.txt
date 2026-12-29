@@ -555,3 +555,6 @@ km/h = km/h
 20 s = 20 秒
 Auto = 自動
 Show seconds = 顯示秒
+Where the bar goes up = 列的位置
+All screens = 所有螢幕
+Main screen = 主螢幕

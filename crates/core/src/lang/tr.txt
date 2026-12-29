@@ -555,3 +555,6 @@ km/h = km/h
 20 s = 20 sn
 Auto = Otomatik
 Show seconds = Saniyeleri göster
+Where the bar goes up = Çubuk nerede
+All screens = Tüm ekranlar
+Main screen = Ana ekran

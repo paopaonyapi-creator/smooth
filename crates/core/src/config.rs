@@ -17,6 +17,10 @@ macro_rules! choice {
 
 choice!(Edge { Bottom, Top });
 choice!(
+    /// Where the bar itself goes up: every screen, or only the main one.
+    Screens { All, Main }
+);
+choice!(
     /// Which open apps the bar of a screen shows, when there is one on every screen. `MainAndOwn`: all of them on the
     /// main one, elsewhere those with a window there. `Own`: on each those with a window there; pins stay on the main one.
     AppsOn { Everywhere, MainAndOwn, Own }
@@ -187,8 +191,11 @@ pub struct Look {
 pub struct Bar {
     pub edge: Edge,
     pub order: Vec<Island>,
+    /// Kept for old files: `screens` is the one that counts now.
     pub all_screens: bool,
-    /// Only with a bar on every screen.
+    /// Which screens the bar is on: every one, or only the main one.
+    pub screens: Screens,
+    /// Which open apps the bar of a screen shows. `MainAndOwn` and `Own` mean only what is on that screen.
     pub apps_on: AppsOn,
     /// Open panels beside the bar without moving its islands.
     pub floating_panels: bool,
@@ -345,6 +352,7 @@ impl Default for Bar {
             edge: Edge::Bottom,
             order: vec![Disk, Memory, Cpu, Status, Pill, Apps, Ai],
             all_screens: true,
+            screens: Screens::All,
             apps_on: AppsOn::Everywhere,
             floating_panels: false,
             hide: Hide::Never,
@@ -440,6 +448,10 @@ impl Config {
             ai: section(&t, "ai"),
         };
         c.repair();
+        // Old files say `all_screens`. When `screens` is not there, follow that one.
+        if !t.get("bar").and_then(|b| b.get("screens")).is_some() && !c.bar.all_screens {
+            c.bar.screens = Screens::Main;
+        }
         c
     }
     /// Does anything need the notifications of other programs? If not, nobody reads them.

@@ -1259,8 +1259,10 @@ impl App {
     fn monitors(&self) -> Vec<util::Monitor> {
         let all = util::monitors();
         match self.run.screens {
-            0 if self.st.cfg.bar.all_screens => all,
-            0 => all.into_iter().take(1).collect(),
+            0 => match self.st.cfg.bar.screens {
+                smooth_core::config::Screens::All => all,
+                smooth_core::config::Screens::Main => all.into_iter().take(1).collect(),
+            },
             bits => all.into_iter().enumerate().filter(|(n, _)| bits >> n & 1 == 1).map(|m| m.1).collect(),
         }
     }
@@ -2181,7 +2183,7 @@ impl App {
             }
             self.after(Tick::Restyle, 25);
         }
-        if was.general.size != now.general.size || was.bar.edge != now.bar.edge || was.bar.all_screens != now.bar.all_screens {
+        if was.general.size != now.general.size || was.bar.edge != now.bar.edge || was.bar.screens != now.bar.screens {
             let open = self.shown.panel.clone();
             self.start_over();
             // Stay in the settings while trying things out.
