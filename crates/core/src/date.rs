@@ -93,6 +93,13 @@ pub fn clock(minutes: i64, h24: bool) -> String {
     }
 }
 
+/// The same with seconds shown, for the bar clock option.
+pub fn clock_secs(minutes: i64, h24: bool, secs: i64) -> String {
+    let s = secs.rem_euclid(60);
+    let base = clock(minutes, h24);
+    format!("{base}:{s:02}")
+}
+
 /// `1:05`, `1:02:03`.
 pub fn countdown(secs: i64) -> String {
     let s = secs.max(0);
@@ -144,6 +151,8 @@ mod tests {
     fn formats() {
         assert_eq!(stamp(Date::new(2026, 12, 25).at(14 * 60 + 3) + 7), "2026-12-25 140307");
         assert_eq!(clock(0, false), "12:00 AM");
+        assert_eq!(clock_secs(13 * 60 + 5, true, 42), "13:05:42");
+        assert_eq!(clock_secs(0, false, 7), "12:00 AM:07");
         assert_eq!(clock(13 * 60 + 5, false), "1:05 PM");
         assert_eq!(clock(13 * 60 + 5, true), "13:05");
         assert_eq!(countdown(3723), "1:02:03");

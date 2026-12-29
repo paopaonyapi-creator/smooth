@@ -3,6 +3,13 @@
 What is under a version here becomes the text of its release, and what the program shows before it updates. So it is written for
 those who use Smooth: what they will notice, in plain words.
 
+## 0.7.0
+
+### New
+
+- The clock in the bar can show seconds: *Settings → General → Show seconds*. It asks every second only while it can be seen, so
+  the processor still sleeps the rest of the time.
+
 ## 0.6.1
 
 ### Better

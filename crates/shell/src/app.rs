@@ -530,7 +530,15 @@ impl App {
         let home = self.shown.panel.as_ref().is_some_and(|p| p.what == What::Home);
         let playing = self.st.track.as_ref().is_some_and(|t| t.playing);
         let running = self.st.timer.as_ref().filter(|t| t.paused.is_none()).map(|t| t.left());
-        if let Some(left) = running {
+        if self.st.cfg.general.clock_seconds {
+            // The bar clock shows seconds: redraw it every second, and only while it can be seen.
+            if self.visible && (self.on_show() || self.shown.panel.is_some()) {
+                self.dirty |= topic::CLOCK;
+                self.after(Tick::Second, 1000);
+            } else {
+                self.cancel(Tick::Second);
+            }
+        } else if let Some(left) = running {
             let ms = left.subsec_millis() as u64 + 2;
             self.after(Tick::Second, if ms > 990 || left.is_zero() { 1 } else { ms });
         } else if home && playing {
@@ -570,6 +578,9 @@ impl App {
                 self.after(Tick::Minute, (60 - self.st.now.rem_euclid(60)) as u64 * 1000 + 20);
             }
             Tick::Second => {
+                if self.st.cfg.general.clock_seconds {
+                    self.st.now = util::local_now();
+                }
                 if self.st.timer.as_ref().is_some_and(|t| t.paused.is_none() && t.left().is_zero()) {
                     self.timer_done();
                 }

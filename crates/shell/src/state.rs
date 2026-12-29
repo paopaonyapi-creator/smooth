@@ -530,6 +530,15 @@ impl State {
     pub fn clock(&self, minutes: i64) -> String {
         smooth_core::date::clock(minutes, self.h24())
     }
+    /// The clock for a moment in local seconds, with seconds shown when the option is on.
+    pub fn clock_at(&self, secs: i64) -> String {
+        let m = smooth_core::date::minutes(secs);
+        if self.cfg.general.clock_seconds {
+            smooth_core::date::clock_secs(m, self.h24(), secs)
+        } else {
+            smooth_core::date::clock(m, self.h24())
+        }
+    }
     pub fn draft(&self, f: Field) -> &str {
         self.drafts.get(&f).map_or("", |t| t.text.as_str())
     }
